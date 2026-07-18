@@ -1,8 +1,6 @@
 import { ArrowDown } from 'lucide-react';
 import { HeroIllustration } from './HeroIllustration';
-import { Badge } from '@/components/ui/Badge';
 import { useTypewriterLoop } from '@/lib/useTypewriterLoop';
-import HeroBadge from './HeroBadge';
 
 const roles = ['Full Stack Développeur', "Concepteur d'applications basée sur IA"];
 
