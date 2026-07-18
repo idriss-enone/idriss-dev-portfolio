@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { ThemeContext, type Theme } from './theme-context';
+import { ThemeContext, type Theme } from './ThemeContext';
 
 function getInitialTheme(): Theme {
   const savedTheme = window.localStorage.getItem('theme');

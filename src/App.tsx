@@ -1,4 +1,4 @@
-import { ThemeProvider } from '@/components/ui/ThemeProvider';
+import { ThemeProvider } from '@/context/ThemeProvider';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { Header } from '@/components/layout/Header';
 import { Hero } from '@/components/sections/Hero';

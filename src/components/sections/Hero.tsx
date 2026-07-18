@@ -1,6 +1,6 @@
 import { ArrowDown } from 'lucide-react';
 import { HeroIllustration } from './HeroIllustration';
-import { useTypewriterLoop } from '@/lib/useTypewriterLoop';
+import { useTypewriterLoop } from '@/hooks/useTypewriterLoop';
 
 const roles = ['Full Stack Développeur', "Concepteur d'applications basée sur IA"];
 

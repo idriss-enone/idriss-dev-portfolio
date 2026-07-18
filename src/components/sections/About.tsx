@@ -5,14 +5,22 @@ export function About() {
   return (
     <Section id="about" index="02" title="À propos">
       <div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
-        {/* Avatar — même esprit visuel que le badge central du Hero */}
-        <div>
-          <div className="corner-bracket border-border bg-surface mx-auto flex aspect-square w-48 flex-col items-center justify-center rounded-lg border md:w-full">
-            <span className="font-mono text-4xl font-semibold">IE</span>
-            <span className="text-text-secondary mt-2 font-mono text-xs tracking-widest">
-              DEV
-            </span>
-          </div>
+        <div className="relative mx-auto w-48 md:w-full">
+          {/* Halo dégradé en rotation lente, derrière la photo — écho du Hero */}
+          <div
+            className="animate-spin-slow absolute -inset-1 rounded-lg opacity-70 blur-sm"
+            style={{
+              backgroundImage:
+                'conic-gradient(from 0deg, var(--accent-primary), var(--accent-cta), var(--accent-primary))',
+            }}
+            aria-hidden="true"
+          />
+          <img
+            src="/idriss-enone.jpg"
+            alt="Portrait d'Idriss Enone"
+            loading="lazy"
+            className="border-border relative aspect-square w-full rounded-lg border object-cover"
+          />
         </div>
         {/* Texte + statistiques */}
         <div>
