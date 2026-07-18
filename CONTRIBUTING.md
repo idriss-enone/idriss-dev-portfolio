@@ -33,3 +33,18 @@ npm run build
 - `feat/nom` — une branche par fonctionnalité
 - `fix/nom` — une branche par correctif
 - `chore/nom` — une branche par tâche d'outillage/maintenance
+
+## Organisation du code
+
+\`\`\`
+src/
+context/ Contexte React partagé (état applicatif, ex: thème)
+hooks/ Logique réutilisable sans rendu visuel propre
+components/
+layout/ Structure de page (Header, Footer, SkipLink)
+ui/ Composants visuels génériques, sans contenu propre (Section, Badge)
+sections/ Blocs de contenu du portfolio (Hero, About, Projects...)
+lib/
+data.ts Seule source de contenu — à modifier pour personnaliser le portfolio
+types.ts Types partagés
+\`\`\`

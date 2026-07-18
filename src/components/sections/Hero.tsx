@@ -2,7 +2,14 @@ import { ArrowDown } from 'lucide-react';
 import { HeroIllustration } from './HeroIllustration';
 import { useTypewriterLoop } from '@/hooks/useTypewriterLoop';
 
-const roles = ['Full Stack Développeur', "Concepteur d'applications basée sur IA"];
+const roles = [
+  'Développeur Full Stack',
+  'Intégrateur Front-end',
+  "Concepteur de sites web et d'applications",
+  "Concepteur d'applications basée sur IA",
+  'Web Disign(UI/UX)',
+  'Automatisation et optimisation de performance',
+];
 
 export function Hero() {
   const role = useTypewriterLoop(roles);
