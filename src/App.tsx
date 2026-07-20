@@ -1,7 +1,8 @@
-import { ThemeProvider } from '@/components/ui/ThemeProvider';
+import { ThemeProvider } from '@/context/ThemeProvider';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { Header } from '@/components/layout/Header';
 import { Hero } from '@/components/sections/Hero';
+import { About } from '@/components/sections/About';
 
 export default function App() {
   return (
@@ -10,6 +11,7 @@ export default function App() {
       <Header />
       <main id="main-content">
         <Hero />
+        <About />
       </main>
     </ThemeProvider>
   );

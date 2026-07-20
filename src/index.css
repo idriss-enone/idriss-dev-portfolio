@@ -68,6 +68,33 @@
   --animate-spin-slow: spin-slow 20s linear infinite;
 }
 
+@layer components {
+  .corner-bracket {
+    position: relative;
+  }
+  .corner-bracket::before,
+  .corner-bracket::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--accent-primary);
+    opacity: 0.6;
+  }
+  .corner-bracket::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+  }
+  .corner-bracket::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+  }
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;
