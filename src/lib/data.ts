@@ -58,7 +58,7 @@ export const skills: SkillGroup[] = [
 ];
 
 export const contact = {
-  email: 'ton.email@example.com',
-  github: 'https://github.com/ton-utilisateur',
+  email: 'idriss.enone06@gmail.com',
+  github: 'https://github.com/idriss-enone',
   linkedin: 'https://linkedin.com/in/ton-utilisateur',
 };
