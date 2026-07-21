@@ -1,5 +1,4 @@
-import type { NavLink } from './types';
-import type { Stat } from './types';
+import type { NavLink, Project, Stat } from './types';
 
 export const navLinks: NavLink[] = [
   { label: 'À propos', href: '#about' },
@@ -17,4 +16,36 @@ export const stats: Stat[] = [
   { label: "Années d'expérience", value: '2+' },
   { label: 'Projets livrés', value: '10+' },
   { label: 'Technologies maîtrisées', value: '8+' },
+];
+
+export const projects: Project[] = [
+  {
+    id: 'p1',
+    title: 'Nom du projet 1',
+    description:
+      'Description courte : le problème résolu, les choix techniques clés et le résultat concret obtenu.',
+    stack: ['React', 'TypeScript', 'Node.js'],
+    category: 'Applications web',
+    href: 'https://votre-projet-1.com',
+    repo: 'https://github.com/votre-utilisateur/projet-1',
+  },
+  {
+    id: 'p2',
+    title: 'Nom du projet 2',
+    description:
+      'Description courte : le problème résolu, les choix techniques clés et le résultat concret obtenu.',
+    stack: ['Python', 'OpenAI API', 'FastAPI'],
+    category: 'Applications IA',
+    href: 'https://votre-projet-2.com',
+    repo: 'https://github.com/votre-utilisateur/projet-2',
+  },
+  {
+    id: 'p3',
+    title: 'Nom du projet 3',
+    description:
+      'Description courte : le problème résolu, les choix techniques clés et le résultat concret obtenu.',
+    stack: ['React Native', 'Firebase'],
+    category: 'Mobile',
+    href: 'https://votre-projet-3.com',
+  },
 ];
