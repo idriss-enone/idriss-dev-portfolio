@@ -56,3 +56,9 @@ export const skills: SkillGroup[] = [
   { category: 'Intelligence artificielle', items: ['Python', 'OpenAI API', 'LangChain'] },
   { category: 'Outils', items: ['Git', 'GitHub Actions', 'Figma'] },
 ];
+
+export const contact = {
+  email: 'ton.email@example.com',
+  github: 'https://github.com/ton-utilisateur',
+  linkedin: 'https://linkedin.com/in/ton-utilisateur',
+};
