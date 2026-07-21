@@ -17,3 +17,8 @@ export interface Project {
   href: string;
   repo?: string; // optionnel : certains projets n'ont pas de dépôt public
 }
+
+export interface SkillGroup {
+  category: string;
+  items: string[];
+}

@@ -1,4 +1,4 @@
-import type { NavLink, Project, Stat } from './types';
+import type { NavLink, Project, Stat, SkillGroup } from './types';
 
 export const navLinks: NavLink[] = [
   { label: 'À propos', href: '#about' },
@@ -48,4 +48,11 @@ export const projects: Project[] = [
     category: 'Mobile',
     href: 'https://votre-projet-3.com',
   },
+];
+
+export const skills: SkillGroup[] = [
+  { category: 'Frontend', items: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'] },
+  { category: 'Backend', items: ['Node.js', 'Express', 'PostgreSQL', 'REST'] },
+  { category: 'Intelligence artificielle', items: ['Python', 'OpenAI API', 'LangChain'] },
+  { category: 'Outils', items: ['Git', 'GitHub Actions', 'Figma'] },
 ];
