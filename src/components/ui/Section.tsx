@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useInView } from '@/hooks/useInView';
 
 interface SectionProps {
   id: string;
@@ -9,12 +10,16 @@ interface SectionProps {
 
 export function Section({ id, index, title, children }: SectionProps) {
   const headingId = `${id}-heading`;
+  const { ref, inView } = useInView<HTMLElement>();
 
   return (
     <section
+      ref={ref}
       id={id}
       aria-labelledby={headingId}
-      className="border-border scroll-mt-20 border-t px-6 py-20 sm:px-10"
+      className={`border-border scroll-mt-20 border-t px-6 py-20 transition-all duration-700 ease-out sm:px-10 ${
+        inView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+      }`}
     >
       <div className="mx-auto max-w-5xl">
         <div className="mb-10 flex items-baseline gap-3">
