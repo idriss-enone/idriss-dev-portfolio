@@ -11,7 +11,7 @@ interface SocialLinksProps {
 export function SocialLinks({ className = '', variant = 'inline' }: SocialLinksProps) {
   const boxed = variant === 'boxed';
   const linkClass = boxed
-    ? 'flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-bg/40 text-text-secondary transition-all duration-300 hover:border-accent-cta/30 hover:bg-accent-cta/10 hover:text-accent-primary'
+    ? 'flex h-12 w-12 items-center justify-center rounded-xl border border-border bg-bg/40 text-text-secondary transition-all duration-300 hover:border-accent-cta/30 hover:bg-accent-cta/10 hover:text-accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg'
     : 'transition-opacity hover:opacity-70';
 
   return (

@@ -1,15 +1,19 @@
 import type { ReactNode } from 'react';
 
-interface CardProps {
+export default function Card({
+  className = '',
+  children,
+}: {
   className?: string;
   children: ReactNode;
-}
-
-export default function Card({ className = '', children }: CardProps) {
+}) {
   return (
     <div
-      style={{ background: 'var(--card-bg)' }}
-      className={`border-accent-cta/10 hover:border-accent-cta/20 rounded-2xl border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-xl transition-colors ${className}`}
+      className={`border-accent-cta/10 hover:border-accent-cta/20 rounded-2xl border backdrop-blur-xl transition-colors duration-200 ${className}`}
+      style={{
+        background: 'var(--card-bg)',
+        boxShadow: 'var(--card-shadow), inset 0 1px 0 0 rgb(255 255 255 / 8%)',
+      }}
     >
       {children}
     </div>

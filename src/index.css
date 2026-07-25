@@ -9,10 +9,11 @@
     --danger-border: color-mix(in srgb, var(--danger) 45%, transparent);
 
     --card-bg: linear-gradient(
-      155deg,
-      var(--surface) 0%,
-      color-mix(in srgb, var(--accent-cta) 6%, var(--surface) 94%) 100%
+      160deg,
+      color-mix(in srgb, var(--surface) 92%, white 8%) 0%,
+      var(--surface) 100%
     );
+    --card-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 16px 32px -16px rgb(0 0 0 / 30%);
   }
   html {
     /* Thème sombre (par défaut) */
@@ -54,12 +55,6 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: sans-serif; /* À adapter selon vos besoins */
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
-  border-radius: 2px;
 }
 
 html {
