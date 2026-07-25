@@ -22,3 +22,10 @@ export interface SkillGroup {
   category: string;
   items: string[];
 }
+
+export interface ContactDetail {
+  icon: 'phone' | 'mail' | 'map-pin';
+  label: string;
+  value: string;
+  href?: string;
+}

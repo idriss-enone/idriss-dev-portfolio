@@ -3,67 +3,83 @@
 @layer base {
   html {
     /* Thème sombre (par défaut) */
+
     --bg: #071735;
     --surface: #0d2f7a;
+    --border-color: #163a8c;
+
     --text: #f0f0f0;
     --text-secondary: #9fb8de;
-    --border: #163a8c;
+
     --accent-primary: #009fff;
-    --accent-cta: #ff6000;
-    --on-cta: #071735; /* texte toujours foncé sur les boutons orange — contraste garanti */
-    --grid-line: rgba(0, 159, 255, 0.07);
+    --accent-cta: #f2a541; /*#ff6000;*/
+    --on-cta: #071735; /* Texte foncé sur bouton orange pour le contraste */
+
+    --success: #22c55e;
+    --danger: #ef4444;
   }
 
   html.light {
     /* Thème clair */
     --bg: #f0f0f0;
     --surface: #ffffff;
+    --border-color: #c7d6ea;
+
     --text: #071735;
     --text-secondary: #0d2f7a;
-    --border: #c7d6ea;
-    --accent-primary: #0d2f7a; /* plus foncé qu'en sombre : #009fff manque de contraste sur fond clair (~2.6:1) */
-    --accent-cta: #ff6000;
+
+    --accent-primary: #0d2f7a; /* Plus foncé que le bleu du mode sombre pour l'accessibilité */
+    --accent-cta: #f2a541;
     --on-cta: #071735;
-    --grid-line: rgba(13, 47, 122, 0.08);
-  }
 
-  body {
-    background-color: var(--bg);
-    color: var(--text);
+    --success: #15803d;
+    --danger: #b91c1c;
   }
+}
 
-  :focus-visible {
-    outline: 2px solid var(--accent-primary);
-    outline-offset: 2px;
-    border-radius: 2px;
-  }
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: sans-serif; /* À adapter selon vos besoins */
+}
 
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 @theme {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-border: var(--border-color);
+
   --color-text: var(--text);
   --color-text-secondary: var(--text-secondary);
-  --color-border: var(--border);
+
   --color-accent-primary: var(--accent-primary);
   --color-accent-cta: var(--accent-cta);
   --color-on-cta: var(--on-cta);
+
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
   --animate-fade-up: fade-up 0.6s ease-out both;
   --animate-spin-slow: spin-slow 20s linear infinite;
 }
