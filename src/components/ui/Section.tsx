@@ -33,7 +33,7 @@ export function Section({ id, title, description, children }: SectionProps) {
         className="pointer-events-none absolute inset-0 overflow-hidden"
         aria-hidden="true"
       >
-        <div className="bg-accent-cta/5 absolute top-1/2 left-1/2 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"></div>
+        <div className="bg-accent-cta/5 absolute top-1/2 left-1/2 h-[800px] w-[1200px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"></div>
       </div>
 
       <div className="relative z-10 mx-auto max-w-5xl">

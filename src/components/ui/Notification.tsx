@@ -10,26 +10,34 @@ interface NotificationProps {
 export function Notification({ variant, children, onDismiss }: NotificationProps) {
   const isSuccess = variant === 'success';
   const Icon = isSuccess ? CheckCircle2 : XCircle;
-  const accentVar = isSuccess ? 'var(--success)' : 'var(--danger)';
+  const textVar = isSuccess ? 'var(--success)' : 'var(--danger)';
+  const bgVar = isSuccess ? 'var(--success-bg)' : 'var(--danger-bg)';
+  const borderVar = isSuccess ? 'var(--success-border)' : 'var(--danger-border)';
+
   return (
     <div
-      role="status"
-      aria-live="polite"
-      className="bg-surface flex items-start gap-3 rounded-lg border-l-4 px-4 py-3"
-      style={{ borderLeftColor: accentVar }}
+      // Une erreur mérite une annonce immédiate (assertive), un succès peut
+      // attendre la prochaine pause de lecture de l'utilisateur (polite)
+      role={isSuccess ? 'status' : 'alert'}
+      aria-live={isSuccess ? 'polite' : 'assertive'}
+      className="flex items-start gap-3 rounded-lg border px-4 py-3"
+      style={{ background: bgVar, borderColor: borderVar }}
     >
       <Icon
         className="mt-0.5 h-5 w-5 shrink-0"
-        style={{ color: accentVar }}
+        style={{ color: textVar }}
         aria-hidden="true"
       />
-      <p className="text-text flex-1 text-sm">{children}</p>
+      <p className="flex-1 text-sm" style={{ color: textVar }}>
+        {children}
+      </p>
       {onDismiss && (
         <button
           type="button"
           onClick={onDismiss}
           aria-label="Fermer la notification"
-          className="text-text-secondary shrink-0 transition-opacity hover:opacity-70"
+          style={{ color: textVar }}
+          className="shrink-0 opacity-70 transition-opacity hover:opacity-100"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>

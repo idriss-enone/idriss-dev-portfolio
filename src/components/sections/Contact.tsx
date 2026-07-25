@@ -10,39 +10,13 @@ import { Notification } from '@/components/ui/Notification';
 import { ContactInfoCard } from './ContactInfoCard';
 import { availability, contactDetails } from '@/lib/data';
 import { SocialLinks } from '@/components/ui/SocialLinks';
+import { useContactForm } from '@/hooks/useContactForm';
 
-type Status = 'idle' | 'sending' | 'success' | 'error';
+const iconMap = { phone: Phone, mail: Mail, 'map-pin': MapPin };
 
 export function Contact() {
-  const [status, setStatus] = useState<Status>('idle');
-
-  //  URL Formspree
-  const FORM_ENDPOINT = 'https://formspree.io/f/xykrpkel';
-
-  const iconMap = { phone: Phone, mail: Mail, 'map-pin': MapPin };
-
-  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setStatus('sending');
-    const form = event.currentTarget;
-
-    try {
-      const response = await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
-      });
-
-      if (response.ok) {
-        setStatus('success');
-        form.reset();
-      } else {
-        setStatus('error');
-      }
-    } catch {
-      setStatus('error');
-    }
-  }
+  const { values, errors, status, handleChange, handleSubmit, resetStatus } =
+    useContactForm();
 
   return (
     <Section
@@ -58,42 +32,52 @@ export function Contact() {
           <h3 className="mb-6 font-mono text-xl font-bold">Envoyez-moi un message</h3>
 
           <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-            <FormField id="name" label="Nom" required>
+            <FormField id="name" label="Nom" required error={errors.name}>
               <Input
                 id="name"
                 name="name"
                 type="text"
                 placeholder="Votre nom"
                 required
-                autoComplete="name"
+                value={values.name}
+                onChange={handleChange}
+                error={errors.name}
               />
             </FormField>
-            <FormField id="email" label="Email" required>
+            <FormField id="email" label="Email" required error={errors.email}>
               <Input
                 id="email"
                 name="email"
                 type="email"
                 placeholder="votre@email.com"
                 required
-                autoComplete="email"
+                value={values.email}
+                onChange={handleChange}
+                error={errors.email}
               />
             </FormField>
-            <FormField id="objet" label="Objet" required>
+            <FormField id="objet" label="Objet" required error={errors.objet}>
               <Input
                 id="objet"
                 name="objet"
                 type="text"
                 placeholder="Sujet de votre message"
                 required
+                value={values.objet}
+                onChange={handleChange}
+                error={errors.objet}
               />
             </FormField>
-            <FormField id="message" label="Message" required>
+            <FormField id="message" label="Message" required error={errors.message}>
               <Textarea
                 id="message"
                 name="message"
                 placeholder="Décrivez votre projet…"
                 rows={4}
                 required
+                value={values.message}
+                onChange={handleChange}
+                error={errors.message}
               />
             </FormField>
             <Button
@@ -109,7 +93,7 @@ export function Contact() {
 
             {/*'Envoi…' */}
             {status === 'success' && (
-              <Notification variant="success" onDismiss={() => setStatus('idle')}>
+              <Notification variant="success" onDismiss={resetStatus}>
                 Message envoyé — merci, je réponds vite !
               </Notification>
             )}
