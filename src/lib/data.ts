@@ -1,4 +1,4 @@
-import type { NavLink, Project, Stat, SkillGroup } from './types';
+import type { ContactDetail, NavLink, Project, Stat, SkillGroup } from './types';
 
 export const navLinks: NavLink[] = [
   { label: 'À propos', href: '#about' },
@@ -60,5 +60,32 @@ export const skills: SkillGroup[] = [
 export const contact = {
   email: 'idriss.enone06@gmail.com',
   github: 'https://github.com/idriss-enone',
-  linkedin: 'https://linkedin.com/in/ton-utilisateur',
+  linkedin: 'https://linkedin.com/in/idriss-enone',
+};
+
+export const contactDetails: ContactDetail[] = [
+  {
+    icon: 'phone',
+    label: 'Téléphone',
+    value: '+237 697 22 26 19',
+    href: 'tel:+237697222619',
+  },
+  {
+    icon: 'phone',
+    label: 'Téléphone',
+    value: '+237 653 03 40 69',
+    href: 'tel:+237653034069',
+  },
+  {
+    icon: 'mail',
+    label: 'Email',
+    value: 'idriss.enone06@gmail.com',
+    href: `mailto:${'idriss.enone06@gmail.com'}`,
+  },
+  { icon: 'map-pin', label: 'Localisation', value: 'Douala, Cameroun' },
+];
+
+export const availability = {
+  label: 'Disponibilité',
+  value: 'Lun - Sam, 9h - 18h',
 };
