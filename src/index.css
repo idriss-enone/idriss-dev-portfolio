@@ -12,7 +12,7 @@
       160deg,
       color-mix(in srgb, var(--surface) 92%, white 8%) 0%,
       var(--surface) 100%
-    );
+    ); /*#0c2340  #081a2e)*/
     --card-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 16px 32px -16px rgb(0 0 0 / 30%);
   }
   html {

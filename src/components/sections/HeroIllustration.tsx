@@ -27,7 +27,7 @@ export function HeroIllustration() {
           cx="160"
           cy="160"
           r="130"
-          stroke="var(--border)"
+          stroke="var(--border-color)"
           strokeWidth="1"
           strokeDasharray="4 8"
           className="animate-spin-slow"
