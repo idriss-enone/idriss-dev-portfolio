@@ -5,6 +5,8 @@ export const navLinks: NavLink[] = [
   { label: 'Projets', href: '#projects' },
   { label: 'Compétences', href: '#skills' },
   { label: 'Contact', href: '#contact' },
+  { label: 'Formation', href: '#formation' },
+  { label: 'Experience', href: '#experience' },
 ];
 
 export const aboutText: string[] = [
